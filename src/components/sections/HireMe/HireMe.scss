@@ -1,0 +1,124 @@
+@use '../../../styles/variables' as *;
+@use '../../../styles/mixins' as *;
+
+.hire-me-section {
+    background-color: var(--bg-secondary);
+    padding-top: 5rem;
+    padding-bottom: 5rem;
+}
+
+.hire-container {
+    display: flex;
+    flex-direction: column;
+    gap: 4rem;
+}
+
+.hire-header {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto;
+
+    h2 {
+        font-size: 2.5rem;
+        font-weight: 800;
+        margin-bottom: 1rem;
+        color: var(--text-primary);
+        font-family: 'Poppins', sans-serif;
+    }
+
+    p {
+        font-size: 1.1rem;
+        color: var(--text-secondary);
+        line-height: 1.6;
+    }
+}
+
+.hire-services {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 2rem;
+}
+
+.service-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    padding: 2.5rem 2rem;
+    border-radius: 16px;
+    text-align: center;
+    transition: all 0.3s ease;
+    box-shadow: var(--shadow-sm);
+
+    &:hover {
+        transform: translateY(-5px);
+        border-color: var(--accent-color);
+        box-shadow: var(--shadow-md);
+        
+        .service-icon {
+            background: var(--accent-color);
+            color: var(--bg-primary);
+            transform: scale(1.1);
+        }
+    }
+
+    .service-icon {
+        width: 60px;
+        height: 60px;
+        margin: 0 auto 1.5rem;
+        border-radius: 16px;
+        background: rgba(var(--text-primary-rgb, 100, 100, 100), 0.05);
+        color: var(--accent-color);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.8rem;
+        transition: all 0.3s ease;
+    }
+
+    h3 {
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: var(--text-primary);
+        margin-bottom: 0.8rem;
+    }
+
+    p {
+        color: var(--text-secondary);
+        font-size: 0.95rem;
+        line-height: 1.5;
+    }
+}
+
+.hire-cta {
+    display: flex;
+    justify-content: center;
+    margin-top: 1rem;
+
+    .cta-box {
+        background: linear-gradient(135deg, rgba(var(--accent-color-rgb, 0,0,0), 0.03), transparent);
+        border: 1px solid var(--border-color);
+        padding: 3rem;
+        border-radius: 20px;
+        text-align: center;
+        width: 100%;
+        max-width: 800px;
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+
+        @include mobile {
+            padding: 2rem 1.5rem;
+        }
+
+        h3 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+        }
+    }
+}

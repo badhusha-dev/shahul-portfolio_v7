@@ -1,0 +1,186 @@
+@use '../../../styles/variables' as *;
+@use '../../../styles/mixins' as *;
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding-top: var(--nav-height);
+    background: linear-gradient(135deg,
+            var(--bg-primary) 50%,
+            var(--bg-secondary) 50%);
+
+    @include mobile {
+        background: var(--bg-primary);
+        text-align: center;
+        padding-top: calc(var(--nav-height) + 2rem);
+    }
+
+    &-container {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+
+        @include mobile {
+            align-items: center;
+        }
+    }
+
+    &-greeting {
+        font-size: 1.5rem;
+        color: var(--accent-color);
+        margin-bottom: 0.5rem;
+        font-weight: 500;
+    }
+
+    &-name {
+        font-size: 4rem;
+        font-weight: 800;
+        line-height: 1.1;
+        margin-bottom: 1rem;
+        letter-spacing: -1px;
+
+        @include mobile {
+            font-size: 2.5rem;
+        }
+    }
+
+    &-title {
+        font-size: 2rem;
+        color: var(--text-secondary);
+        margin-bottom: 1.5rem;
+        line-height: 1.4;
+        font-weight: 600;
+
+        @include mobile {
+            font-size: 1.5rem;
+        }
+    }
+
+    &-subtitle {
+        font-size: 1.5rem;
+        color: var(--text-primary);
+        opacity: 0.8;
+
+        @include mobile {
+            font-size: 1.2rem;
+            display: block;
+            margin-top: 0.5rem;
+        }
+    }
+
+    &-description {
+        font-size: 1.2rem;
+        color: var(--text-secondary);
+        max-width: 600px;
+        margin-bottom: 2.5rem;
+
+        @include mobile {
+            font-size: 1rem;
+        }
+    }
+
+    &-actions {
+        display: flex;
+        gap: 1rem;
+        margin-bottom: 3rem;
+
+        @include mobile {
+            flex-direction: column;
+            width: 100%;
+            align-items: center;
+        }
+    }
+
+    &-socials {
+        display: flex;
+        gap: 1.5rem;
+
+        a {
+            font-size: 2rem;
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+
+            &:hover {
+                color: var(--accent-color);
+                transform: translateY(-3px);
+            }
+        }
+    }
+
+    .scroll-indicator {
+        position: absolute;
+        bottom: 2rem;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.5rem;
+        transition: all 0.5s ease;
+        z-index: 10;
+        pointer-events: none;
+
+        &.fade-out {
+            opacity: 0;
+            visibility: hidden;
+            transform: translate(-50%, 20px);
+        }
+
+        .mouse {
+            width: 26px;
+            height: 42px;
+            border: 2px solid var(--text-secondary);
+            border-radius: 13px;
+            display: flex;
+            justify-content: center;
+            opacity: 0.7;
+
+            .wheel {
+                width: 3px;
+                height: 8px;
+                background: var(--text-secondary);
+                border-radius: 1.5px;
+                margin-top: 8px;
+                animation: scroll-wheel 1.5s infinite;
+            }
+        }
+
+        .arrow-down {
+            width: 10px;
+            height: 10px;
+            border-right: 2px solid var(--text-secondary);
+            border-bottom: 2px solid var(--text-secondary);
+            transform: rotate(45deg);
+            animation: arrow-bounce 1.5s infinite;
+            opacity: 0.5;
+        }
+    }
+}
+
+@keyframes scroll-wheel {
+    0% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+}
+
+@keyframes arrow-bounce {
+    0%,
+    20%,
+    50%,
+    80%,
+    100% {
+        transform: translateY(0) rotate(45deg);
+    }
+    40% {
+        transform: translateY(-5px) rotate(45deg);
+    }
+    60% {
+        transform: translateY(-3px) rotate(45deg);
+    }
+}

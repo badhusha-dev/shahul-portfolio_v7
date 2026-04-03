@@ -1,0 +1,88 @@
+@use '../../../styles/variables' as *;
+@use '../../../styles/mixins' as *;
+
+.skills-section {
+    background-color: var(--bg-secondary);
+}
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 2rem;
+    justify-items: center;
+
+    @include mobile {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+    }
+}
+
+.skill-card {
+    background-color: var(--bg-card);
+    padding: 1.5rem;
+    border-radius: 8px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid var(--border-color);
+
+    &:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--shadow-md);
+        border-color: var(--accent-color);
+    }
+}
+
+.skill-icon {
+    font-size: 3rem;
+    color: var(--text-primary);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    .icon-java {
+        color: #f89820;
+    }
+
+    .icon-spring {
+        color: #6db33f;
+    }
+
+    .icon-react {
+        color: #61dafb;
+    }
+
+    .icon-redux {
+        color: #764abc;
+    }
+
+    .icon-docker {
+        color: #2496ed;
+    }
+
+    .icon-git {
+        color: #f05032;
+    }
+
+    .icon-jira {
+        color: #0052cc;
+    }
+
+    .icon-mssql {
+        color: #cc2927;
+    }
+
+    .icon-mysql {
+        color: #4479a1;
+    }
+}
+
+.skill-name {
+    font-weight: 500;
+    color: var(--text-primary);
+    text-align: center;
+}
